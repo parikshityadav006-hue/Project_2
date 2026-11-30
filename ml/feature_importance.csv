@@ -1,0 +1,79 @@
+Feature,Importance
+num__Vehicle Monthly Distance Km,0.34996550481835526
+cat__Frequency of Traveling by Air_very frequently,0.17636193596926614
+cat__Vehicle Type_electric,0.11512553407515887
+num__How Many New Clothes Monthly,0.046314473364340865
+cat__Frequency of Traveling by Air_frequently,0.037810602754739325
+cat__Transport_private,0.03307876856507802
+num__Waste Bag Weekly Count,0.02484812299160237
+cat__Vehicle Type_petrol,0.023603613940916
+cat__Body Type_obese,0.022239438854871466
+cat__Vehicle Type_hybrid,0.02071957277338148
+cat__Frequency of Traveling by Air_never,0.015443635882867134
+cat__Sex_female,0.012362376169381309
+cat__Heating Energy Source_electricity,0.011682241253094671
+cat__Sex_male,0.011585607185089483
+num__Monthly Grocery Bill,0.010032688690177212
+cat__Waste Bag Size_extra large,0.008097286854419935
+num__How Long Internet Daily Hour,0.007430258891065994
+cat__Frequency of Traveling by Air_rarely,0.007275314318145346
+cat__Body Type_underweight,0.006686295743862313
+cat__Waste Bag Size_small,0.006669810601579337
+cat__Heating Energy Source_coal,0.0062276478148569295
+num__How Long TV PC Daily Hour,0.005722270010980877
+cat__Body Type_overweight,0.00478403167438254
+cat__Vehicle Type_lpg,0.0022380769622643818
+cat__Diet_omnivore,0.0018634169781323443
+cat__Waste Bag Size_large,0.0018222644940412366
+cat__Social Activity_often,0.0018216540400531791
+cat__Body Type_normal,0.001672798062040627
+cat__Social Activity_never,0.001480602149172072
+cat__Waste Bag Size_medium,0.0014717179216290684
+cat__Recycling_[],0.0011176794418597978
+cat__Energy efficiency_No,0.0010429809584449308
+cat__Vehicle Type_diesel,0.0010423641990647268
+cat__Diet_vegan,0.0010322495473980087
+cat__Energy efficiency_Sometimes,0.0010132615109516194
+cat__How Often Shower_more frequently,0.0009408201524239339
+cat__Diet_vegetarian,0.000934380545520756
+cat__Energy efficiency_Yes,0.0009142714063442873
+cat__How Often Shower_twice a day,0.0009104432084724485
+cat__Heating Energy Source_wood,0.0008917295757161353
+cat__How Often Shower_less frequently,0.0008856690221297355
+cat__Social Activity_sometimes,0.0008834317710463567
+cat__Heating Energy Source_natural gas,0.0008083066916186981
+cat__How Often Shower_daily,0.0007574275629080279
+cat__Diet_pescatarian,0.0007397961679631567
+cat__Recycling_['Plastic'],0.0006808961760348592
+"cat__Recycling_['Paper', 'Plastic', 'Glass', 'Metal']",0.000609461353742109
+"cat__Recycling_['Paper', 'Glass', 'Metal']",0.0004597495149401755
+cat__Recycling_['Glass'],0.0004039834344988416
+"cat__Cooking_With_['Stove', 'Oven', 'Microwave']",0.00039624079871226035
+"cat__Cooking_With_['Oven', 'Microwave']",0.00038112755751259873
+cat__Transport_public,0.0003755386674493258
+"cat__Cooking_With_['Stove', 'Oven', 'Microwave', 'Grill', 'Airfryer']",0.00036084629099774354
+cat__Transport_walk/bicycle,0.00033607293539585054
+cat__Recycling_['Metal'],0.00032303135215272754
+"cat__Recycling_['Paper', 'Plastic', 'Metal']",0.0003109994350002159
+"cat__Cooking_With_['Oven', 'Microwave', 'Grill', 'Airfryer']",0.0003019631542744021
+"cat__Cooking_With_['Oven', 'Grill', 'Airfryer']",0.00030105958800241684
+"cat__Recycling_['Plastic', 'Glass']",0.0002830281599948555
+"cat__Cooking_With_['Stove', 'Microwave', 'Grill', 'Airfryer']",0.0002721009293091387
+"cat__Recycling_['Paper', 'Metal']",0.00025262093417950356
+"cat__Recycling_['Paper', 'Plastic']",0.0002471071146981552
+cat__Cooking_With_['Oven'],0.000246890932217643
+"cat__Cooking_With_['Stove', 'Oven']",0.00024396288467339888
+cat__Cooking_With_['Stove'],0.00024077076519545237
+"cat__Cooking_With_['Microwave', 'Grill', 'Airfryer']",0.000236365420241599
+cat__Cooking_With_[],0.0002272448355080515
+cat__Recycling_['Paper'],0.0002263672484129874
+"cat__Recycling_['Paper', 'Plastic', 'Glass']",0.00022243227618141967
+"cat__Cooking_With_['Stove', 'Oven', 'Grill', 'Airfryer']",0.00021095672314914147
+"cat__Cooking_With_['Grill', 'Airfryer']",0.0002035076103540779
+"cat__Cooking_With_['Stove', 'Microwave']",0.00020307107286650684
+cat__Cooking_With_['Microwave'],0.00019626637555251317
+"cat__Recycling_['Plastic', 'Glass', 'Metal']",0.00019236835447494733
+"cat__Cooking_With_['Stove', 'Grill', 'Airfryer']",0.0001915077966608138
+"cat__Recycling_['Plastic', 'Metal']",0.00018757580937075886
+"cat__Recycling_['Paper', 'Glass']",0.0001739946754968591
+"cat__Recycling_['Glass', 'Metal']",0.00014851425594035025

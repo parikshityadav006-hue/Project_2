@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CarbonSense – Know your own carbon footprint</title>
+<meta name="description" content="Estimate your personal carbon footprint from everyday habits, using a machine learning model.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav" id="top">
+  <a class="brand" href="#top">Carbon<span>Sense</span></a>
+  <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  <nav id="menu">
+    <a href="#top">Home</a>
+    <a href="#about">About</a>
+    <a href="#how">How It Works</a>
+    <a href="#calculator">Calculator</a>
+    <a href="#" id="open-charts">Charts</a>
+   
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-text">
+    <p class="kicker">A college project on personal emissions</p>
+    <h1>Your footprint isn't a mystery. It's your Tuesday.</h1>
+    <p class="lede">The commute, the lunch, the AC running overnight. CarbonSense takes the habits you already have and estimates what they add up to in a year.</p>
+    <div class="actions">
+      <a class="btn" href="#calculator">Estimate mine</a>
+      <a class="textlink" href="#how">See how it works</a>
+    </div>
+  </div>
+  <aside class="ledger" aria-label="Example day of emissions">
+    <h2>One ordinary day, in kg of CO₂</h2>
+    <ol id="ledger">
+      <li><span>Auto to college, 8 km</span><b>0.6</b></li>
+      <li><span>Dal-chawal lunch</span><b>1.1</b></li>
+      <li><span>Room fan and lights, 6 hrs</span><b>1.4</b></li>
+      <li><span>Chicken biryani dinner</span><b>2.3</b></li>
+      <li><span>AC overnight, 5 hrs</span><b>3.9</b></li>
+    </ol>
+    <p class="total"><span>Day total</span><b id="ledger-total">9.3</b></p>
+    <small>Rounded, illustrative numbers. Your own estimate comes from the model below.</small>
+  </aside>
+</section>
+
+<section class="about" id="about">
+  <h2>Most people have never seen their own number.</h2>
+  <div class="cols">
+    <p>Carbon calculators usually ask for utility bills and flight logs. Students and first-time earners rarely have either. So the number stays abstract, and so does the habit change that should follow it.</p>
+    <p>CarbonSense asks simple questions about how you travel, eat and use power. A regression model trained on a public lifestyle dataset turns those answers into a yearly estimate, then shows which habits weigh the most.</p>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><h3>You answer a few questions</h3><p>Travel, food, electricity. No bills, no sign-up.</p></li>
+    <li><h3>Answers are cleaned and encoded</h3><p>The same preprocessing used while training, so the model reads your input the way it learned.</p></li>
+    <li><h3>The model predicts</h3><p>A trained regression model estimates your emissions from patterns in the dataset.</p></li>
+    <li><h3>You see what drives it</h3><p>Your yearly total, compared with a typical figure, and the habits that matter most.</p></li>
+  </ol>
+</section>
+
+<section class="calc" id="calculator">
+
+  <!-- QUICK ESTIMATE -->
+  <div class="calculator-block">
+    <div class="calc-intro">
+      <h2>Try a quick estimate</h2>
+      <p>Enter your daily travel, monthly electricity use and household size to estimate your annual emissions.</p>
+    </div>
+
+    <form id="calc-form" novalidate>
+      <label>Daily travel (km)
+        <input type="number" id="km" min="0" max="500" value="10">
+      </label>
+
+      <label>Main way of travelling
+        <select id="mode">
+          <option value="0.17">Car</option>
+          <option value="0.07">Two-wheeler</option>
+          <option value="0.09">Bus</option>
+          <option value="0.03">Metro or train</option>
+          <option value="0">Walk or cycle</option>
+        </select>
+      </label>
+
+      <label>Electricity use (units per month)
+        <input type="number" id="kwh" min="0" max="3000" value="150">
+      </label>
+
+      <label>Household members sharing electricity
+        <input type="number" id="quick-household-members" min="1" max="20" step="1" value="1">
+      </label>
+
+      <button class="btn" type="submit">Show my estimate</button>
+    </form>
+
+    <div class="result" id="result" aria-live="polite">
+      <p class="empty">Fill in the form and your yearly estimate appears here.</p>
+    </div>
+  </div>
+
+
+<!-- ML PREDICTION SECTION -->
+<section class="calc" id="ml-prediction">
+  <div class="calculator-block">
+    <div class="calc-intro">
+      <h2>AI Carbon Prediction</h2>
+      <p>Answer a few lifestyle questions. Our trained Machine Learning model will estimate your carbon emissions based on your habits.</p>
+    </div>
+
+    <form id="ml-form" class="detailed-form">
+
+      <h3>01 — About you</h3>
+
+      <label>Body Type
+        <select name="Body Type">
+          <option value="normal">Normal</option>
+          <option value="underweight">Underweight</option>
+          <option value="overweight">Overweight</option>
+          <option value="obese">Obese</option>
+        </select>
+      </label>
+
+      <label>Sex
+        <select name="Sex">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </label>
+
+      <label>Diet
+        <select name="Diet">
+          <option value="omnivore">Omnivore</option>
+          <option value="vegetarian">Vegetarian</option>
+          <option value="vegan">Vegan</option>
+          <option value="pescatarian">Pescatarian</option>
+        </select>
+      </label>
+
+      <h3>02 — Daily lifestyle</h3>
+
+      <label>How often do you shower?
+        <select name="How Often Shower">
+          <option value="daily">Daily</option>
+          <option value="less frequently">Less frequently</option>
+          <option value="more frequently">More frequently</option>
+          <option value="twice a day">Twice a day</option>
+        </select>
+      </label>
+
+      <label>Heating Energy Source
+        <select name="Heating Energy Source">
+          <option value="electricity">Electricity</option>
+          <option value="natural gas">Natural gas</option>
+          <option value="wood">Wood</option>
+          <option value="coal">Coal</option>
+        </select>
+      </label>
+
+      <label>Transport
+        <select name="Transport">
+          <option value="public">Public transport</option>
+          <option value="private">Private transport</option>
+          <option value="walk/bicycle">Walk / Bicycle</option>
+        </select>
+      </label>
+
+      <label>Vehicle Type
+        <select name="Vehicle Type">
+          <option value="petrol">Petrol</option>
+          <option value="diesel">Diesel</option>
+          <option value="hybrid">Hybrid</option>
+          <option value="lpg">LPG</option>
+          <option value="electric">Electric</option>
+        </select>
+      </label>
+
+      <label>Vehicle Monthly Distance (km)
+        <input type="number" name="Vehicle Monthly Distance Km" min="0" value="100">
+      </label>
+
+      <label>Social Activity
+        <select name="Social Activity">
+          <option value="sometimes">Sometimes</option>
+          <option value="often">Often</option>
+          <option value="never">Never</option>
+        </select>
+      </label>
+
+      <label>Air Travel Frequency
+        <select name="Frequency of Traveling by Air">
+          <option value="never">Never</option>
+          <option value="rarely">Rarely</option>
+          <option value="frequently">Frequently</option>
+          <option value="very frequently">Very frequently</option>
+        </select>
+      </label>
+
+      <h3>03 — Household habits</h3>
+
+      <label>Monthly Grocery Bill
+        <input type="number" name="Monthly Grocery Bill" min="0" value="3000">
+      </label>
+
+      <label>Waste Bag Size
+        <select name="Waste Bag Size">
+          <option value="small">Small</option>
+          <option value="medium">Medium</option>
+          <option value="large">Large</option>
+          <option value="extra large">Extra large</option>
+        </select>
+      </label>
+
+      <label>Waste Bags per Week
+        <input type="number" name="Waste Bag Weekly Count" min="0" value="3">
+      </label>
+
+      <label>Daily TV / PC Hours
+        <input type="number" name="How Long TV PC Daily Hour" min="0" max="24" step="0.5" value="3">
+      </label>
+
+      <label>New Clothes per Month
+        <input type="number" name="How Many New Clothes Monthly" min="0" value="2">
+      </label>
+
+      <label>Daily Internet Hours
+        <input type="number" name="How Long Internet Daily Hour" min="0" max="24" step="0.5" value="4">
+      </label>
+
+      <label>Energy Efficiency
+        <select name="Energy efficiency">
+          <option value="Sometimes">Sometimes</option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+        </select>
+      </label>
+
+      <h3>04 — Recycling and cooking</h3>
+
+      <label>Recycling (select all that apply)
+        <select name="Recycling" id="ml-recycling" multiple>
+          <option value="Paper">Paper</option>
+          <option value="Plastic">Plastic</option>
+          <option value="Glass">Glass</option>
+          <option value="Metal">Metal</option>
+        </select>
+      </label>
+
+      <label>Cooking Appliances (select all that apply)
+        <select name="Cooking_With" id="ml-cooking" multiple>
+          <option value="Stove">Stove</option>
+          <option value="Oven">Oven</option>
+          <option value="Microwave">Microwave</option>
+          <option value="Grill">Grill</option>
+          <option value="Airfryer">Airfryer</option>
+        </select>
+      </label>
+
+      <button class="btn" type="submit">Predict My Carbon Emission</button>
+    </form>
+
+    <div class="result" id="ml-result" aria-live="polite">
+      <p class="empty">Complete the form to get your ML prediction.</p>
+    </div>
+  </div>
+</section>
+<!-- END ML PREDICTION SECTION -->
+
+</main>
+
+<footer>
+  <h2>Find your number, then decide what to change.</h2>
+  <a class="btn light" href="#calculator">Estimate mine</a>
+  <p>CarbonSense is a college project. Estimates are indicative, not certified measurements.</p>
+</footer>
+<!-- Charts Modal -->
+<div class="charts-modal" id="charts-modal" aria-hidden="true">
+  <div class="charts-modal-content">
+    <button class="close-charts" id="close-charts" aria-label="Close charts">
+      &times;
+    </button>
+
+    <h2>Your Emission Charts</h2>
+    <p class="charts-subtitle">
+      See how each category contributes to your estimated footprint.
+    </p>
+
+    <section class="chart-section">
+      <h3>Quick Estimate</h3>
+      <p>Electricity + Transport · Total = 100%</p>
+      <div class="chart-container">
+        <canvas id="quick-chart"></canvas>
+      </div>
+      <p id="quick-chart-message">Calculate your quick estimate to see the chart.</p>
+    </section>
+
+
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
